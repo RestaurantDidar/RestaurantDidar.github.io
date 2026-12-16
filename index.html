@@ -131,6 +131,29 @@
     .footer-logo span { color: var(--saffron); }
     .footer-copy { color: rgba(255,255,255,.4); font-size: .8rem; }
     .footer-note { color: rgba(255,255,255,.35); font-size: .75rem; }
+    /* Hero pick-up promo line */
+    .hero-promo { display: inline-block; font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(1.25rem, 3vw, 1.9rem); line-height: 1.2; color: var(--white); border: 2px solid var(--saffron); border-radius: 4px; background: rgba(232,145,43,.18); box-shadow: 0 0 0 4px rgba(232,145,43,.25), 0 6px 24px rgba(0,0,0,.35); padding: .55rem 1.2rem; margin: 0 0 1.6rem; letter-spacing: .02em; }
+    .hero-promo strong { font-weight: 900; color: var(--white); }
+
+    /* Welcome pop-up */
+    .promo-overlay { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); background: rgba(26,18,8,.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+    .promo-overlay.show { opacity: 1; visibility: visible; }
+    .promo-card { position: relative; width: min(420px, 100%); max-height: 100%; overflow-y: auto; background: var(--cream); border-radius: 6px; padding: 2.6rem 2rem 2rem; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.45); border-top: 4px solid var(--saffron); transform: translateY(20px) scale(.97); transition: transform .35s ease; }
+    .promo-overlay.show .promo-card { transform: none; }
+    .promo-close { position: absolute; top: .6rem; right: .6rem; width: 40px; height: 40px; border: none; background: none; font-size: 1.6rem; line-height: 1; color: var(--ink-light); cursor: pointer; border-radius: 50%; }
+    .promo-close:hover { background: rgba(26,18,8,.06); }
+    .promo-label { font-size: .72rem; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--saffron); margin-bottom: .8rem; }
+    .promo-big { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(3.2rem, 14vw, 4.4rem); line-height: 1; color: var(--ink); }
+    .promo-big span { color: var(--saffron); }
+    .promo-title { font-family: 'Playfair Display', serif; font-size: clamp(1.25rem, 5vw, 1.5rem); color: var(--ink); margin: .4rem 0 .6rem; }
+    .promo-text { color: var(--ink-light); font-size: .95rem; line-height: 1.6; margin-bottom: 1.6rem; }
+    .promo-actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .promo-actions .btn { flex: 1 1 150px; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-ghost { background: transparent; color: var(--ink); border: 2px solid rgba(26,18,8,.2); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    body.promo-open { overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) { .promo-overlay, .promo-card { transition: none; } }
+
     @media (max-width: 900px) {
       .nav-links, .nav-cta { display: none; }
       .hamburger { display: flex; }
@@ -186,6 +209,7 @@
   <div class="container hero-content">
     <p class="hero-eyebrow" data-en="Authentic Indian Cuisine &middot; Montr&eacute;al since 2015" data-fr="Cuisine indienne authentique &middot; Montr&eacute;al depuis 2015">Authentic Indian Cuisine &middot; Montr&eacute;al since 2015</p>
     <h1 class="hero-title">A Taste of<br><em>Punjab</em><br>in Montr&eacute;al</h1>
+    <p class="hero-promo" data-en="&lt;strong&gt;10% off&lt;/strong&gt; for pick-ups" data-fr="&lt;strong&gt;10&nbsp;% de rabais&lt;/strong&gt; pour emporter"><strong>10% off</strong> for pick-ups</p>
     <p class="hero-sub" data-en="Family recipes crafted with love &mdash; from the villages of Punjab to your table. Now also delivering. Give us a call!" data-fr="Des recettes familiales pr&eacute;par&eacute;es avec amour &mdash; des villages du Punjab &agrave; votre table. Nous livrons maintenant aussi. Appelez-nous&nbsp;!">
       Family recipes crafted with love &mdash; from the villages of Punjab to your table. Now also delivering. Give us a call!
     </p>
@@ -299,9 +323,9 @@
       </div>
       <div class="discount-text">
         <h2 id="discount-title">Pick-Up Discount</h2>
-        <p id="discount-body">Spending between $40 and $100? You qualify for a 5% pick-up discount!<br>Simply let the cashier know when you pick up your order. <strong>Bring your own wine (BYOW)</strong> &mdash; we welcome it.</p>
+        <p id="discount-body">Spending over $40? You qualify for a 10% pick-up discount!<br>Simply let the cashier know when you pick up your order. <strong>Bring your own wine (BYOW)</strong> &mdash; we welcome it.</p>
       </div>
-      <div class="discount-pill">5% OFF</div>
+      <div class="discount-pill">10% OFF</div>
     </div>
   </div>
 </section>
@@ -378,7 +402,43 @@
   </div>
 </footer>
 
+<div class="promo-overlay" id="promoOverlay" role="dialog" aria-modal="true" aria-labelledby="promoTitle" aria-hidden="true">
+  <div class="promo-card">
+    <button class="promo-close" type="button" onclick="closePromo()" aria-label="Close">&times;</button>
+    <p class="promo-label" data-en="Welcome to Didar" data-fr="Bienvenue chez Didar">Welcome to Didar</p>
+    <div class="promo-big">10<span>%</span></div>
+    <h2 class="promo-title" id="promoTitle" data-en="Off Pick-Up Orders" data-fr="de rabais pour emporter">Off Pick-Up Orders</h2>
+    <p class="promo-text" data-en="Call ahead and pick up your order to save 10%." data-fr="Appelez et venez chercher votre commande pour &eacute;conomiser 10&nbsp;%.">Call ahead and pick up your order to save 10%.</p>
+    <div class="promo-actions">
+      <a href="tel:+15147335353" class="btn btn-primary" onclick="closePromo(true)" data-en="Call to Order" data-fr="Appeler pour commander">Call to Order</a>
+      <button type="button" class="btn btn-ghost" onclick="closePromo()" data-en="No, thanks" data-fr="Non, merci">No, thanks</button>
+    </div>
+  </div>
+</div>
+
 <script>
+  // Welcome pop-up (shown once per browser session)
+  const promo = document.getElementById('promoOverlay');
+  function openPromo() {
+    promo.classList.add('show');
+    promo.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('promo-open');
+  }
+  function closePromo(calling) {
+    promo.classList.remove('show');
+    promo.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('promo-open');
+    try { sessionStorage.setItem('didarPromoSeen', '1'); } catch (e) {}
+    if (!calling) document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+  }
+  promo.addEventListener('click', e => { if (e.target === promo) closePromo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && promo.classList.contains('show')) closePromo(); });
+  window.addEventListener('load', () => {
+    let seen = false;
+    try { seen = sessionStorage.getItem('didarPromoSeen') === '1'; } catch (e) {}
+    if (!seen) setTimeout(openPromo, 600);
+  });
+
   // Navbar scroll
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
@@ -403,7 +463,7 @@
   const jsTranslations = {
     en: {
       'discount-title': 'Pick-Up Discount',
-      'discount-body':  'Spending between $40 and $100? You qualify for a 5% pick-up discount!<br>Simply let the cashier know when you pick up your order. <strong>Bring your own wine (BYOW)</strong> \u2014 we welcome it.',
+      'discount-body':  'Spending over $40? You qualify for a 10% pick-up discount!<br>Simply let the cashier know when you pick up your order. <strong>Bring your own wine (BYOW)</strong> \u2014 we welcome it.',
       'info-hours':     'Tue\u2013Sun <strong>11 am \u2013 10 pm</strong> \u00a0|\u00a0 Mon <strong>3 pm \u2013 10 pm</strong>',
       'info-delivery':  'Now <strong>Delivering</strong> \u00b7 BYOW',
       'about-title':    'A Family Passion<br>for Authentic Flavour',
@@ -413,7 +473,7 @@
     },
     fr: {
       'discount-title': 'Rabais pour emporter',
-      'discount-body':  'Vous d\u00e9pensez entre 40\u00a0$ et 100\u00a0$\u00a0? Vous b\u00e9n\u00e9ficiez d\u2019un rabais de 5\u00a0% \u00e0 l\u2019emporter\u00a0!<br>Informez simplement le caissier lors de la r\u00e9cup\u00e9ration. <strong>Apportez votre propre vin (APAV)</strong> \u2014 nous l\u2019acceptons.',
+      'discount-body':  'Vous d\u00e9pensez plus de 40\u00a0$\u00a0? Vous b\u00e9n\u00e9ficiez d\u2019un rabais de 10\u00a0% \u00e0 l\u2019emporter\u00a0!<br>Informez simplement le caissier lors de la r\u00e9cup\u00e9ration. <strong>Apportez votre propre vin (APAV)</strong> \u2014 nous l\u2019acceptons.',
       'info-hours':     'Mar\u2013Dim <strong>11h \u2013 22h</strong> \u00a0|\u00a0 Lun <strong>15h \u2013 22h</strong>',
       'info-delivery':  'Livraison <strong>disponible</strong> \u00b7 APAV',
       'about-title':    'Une passion familiale<br>pour les saveurs authentiques',
